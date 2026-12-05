@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Người ta nhớ gì về bạn?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, direct, a creator's handbook made by the founder of a video app
+   IDEA: the book behaves like a FlashCut edit: dark editing-suite openers, paper pages, keyword highlights like karaoke subtitles
+   PICTURE: cover = the author cut out of his photo, framed by a camera viewfinder over a video timeline
+   COLOUR and TYPE: FlashCut black #0b0b0c, subtitle yellow #ffd43b, paper #fbf9f4; Be Vietnam Pro for display, Literata for reading
+   LAYOUT: two-page spread centred on a dark desk, controls under it; single page on phones */
+:root{--ink:#16150f;--paper:#fbf9f4;--black:#0b0b0c;--y:#ffd43b;--mute:#6f6a5f;--line:#e4dfd3;
+  --disp:"Be Vietnam Pro",system-ui,sans-serif;--read:"Literata",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#141413 radial-gradient(1200px 700px at 50% 40%,#2a2618 0,#141413 60%);color:#eee;font:16px/1.5 var(--disp);overflow:hidden}
+#stage{position:fixed;inset:0 0 76px 0;display:grid;place-items:center}
+#fit{position:relative}
+#book{position:absolute;left:0;top:0;transform-origin:0 0;perspective:2600px}
+.slot{position:absolute;top:0;width:500px;height:700px}
+.slot>.page,.face>.page{position:absolute;inset:0}
+.sL{left:0}.sR{left:500px}
+.spread::after{content:"";position:absolute;left:470px;top:0;width:60px;height:700px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(0,0,0,.10) 45%,rgba(0,0,0,.18) 50%,rgba(0,0,0,.10) 55%,transparent)}
+.single::after,.covr::after{display:none}
+.sheet{position:absolute;top:0;width:500px;height:700px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.1,.25,1);will-change:transform;z-index:5}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 0 30px rgba(0,0,0,.35)}
+.face.bk{transform:rotateY(180deg)}
+.single .slide{animation:sl .32s ease-out}
+.single .slideb{animation:slb .32s ease-out}
+@keyframes sl{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes slb{from{transform:translateX(-40px);opacity:.3}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.sheet{transition:none}.single .slide,.single .slideb{animation:none}}
+#load{position:fixed;inset:0;display:grid;place-items:center;font:500 15px var(--disp);color:#bbb;z-index:9}
+#load b{color:var(--y)}
+.bar{position:fixed;left:0;right:0;bottom:0;height:76px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 12px}
+.bar button{height:44px;min-width:44px;border:0;border-radius:12px;background:#24231f;color:#f3f0e6;font:600 14px var(--disp);padding:0 14px;cursor:pointer}
+.bar button:hover{background:#33312a}.bar button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.bar .pri{background:var(--y);color:#111}.bar .pri:hover{background:#ffe070}
+#pos{font:500 14px var(--disp);color:#cfcabb;min-width:92px;text-align:center;white-space:nowrap}
+#seek{width:min(260px,30vw);accent-color:var(--y)}
+@media(max-width:600px){#seek{display:none}.bar .lbl{display:none}}
+
+/* ---------- pages ---------- */
+.page{width:500px;height:700px;background:var(--paper);color:var(--ink);overflow:hidden;position:relative}
+.pg{position:absolute;inset:0;padding:46px 44px 44px}
+.rh{position:absolute;top:18px;left:44px;right:44px;font:500 10.5px var(--disp);color:#9b9483;display:flex;justify-content:space-between;white-space:nowrap;overflow:hidden}
+.rh span{overflow:hidden;text-overflow:ellipsis}
+.pn{position:absolute;bottom:16px;left:0;right:0;text-align:center;font:600 11px var(--disp);color:#9b9483}
+.flow{display:flow-root;height:598px;overflow:hidden}
+.flow>*:first-child{margin-top:0}
+.flow p{font:14.2px/1.62 var(--read);margin:0 0 7px;text-indent:1.6em;text-align:justify;hyphens:auto}
+.flow p.cont{text-indent:0}
+.flow h3{font:700 17.5px/1.3 var(--disp);margin:20px 0 9px;letter-spacing:-.01em}
+.flow h3 span{background:linear-gradient(transparent 58%,rgba(255,212,59,.75) 58%,rgba(255,212,59,.75) 92%,transparent 92%)}
+.flow h4{font:700 14.5px/1.35 var(--disp);margin:14px 0 6px;color:#3b372c}
+.flow b{font-weight:600;background:linear-gradient(transparent 62%,rgba(255,212,59,.55) 62%)}
+.flow ul,.flow ol{margin:0 0 8px;padding-left:2.6em}
+.flow li{font:14.2px/1.58 var(--read);margin:0 0 4px;padding-left:.2em;text-align:left}
+.flow ul li::marker{color:#c9a100}
+.flow ol li::marker{font:700 13px var(--disp);color:#a88600}
+.flow li.cont{list-style:none}
+.flow .q{margin:10px 0 12px;padding:10px 14px 10px 16px;background:#fff6d1;border-left:3px solid var(--y);border-radius:0 8px 8px 0;font:italic 14px/1.58 var(--read)}
+.flow figure{margin:8px 0 12px;text-align:center}
+.flow figure img{max-width:100%;border-radius:8px;display:block;margin:0 auto;object-fit:cover}
+.flow figcaption{font:italic 12.2px/1.45 var(--read);color:var(--mute);margin-top:7px;padding:0 10px}
+.flow table{width:100%;border-collapse:collapse;margin:8px 0 12px;font:12.2px/1.42 var(--disp)}
+.flow th{background:var(--black);color:#fff;text-align:left;font-weight:600;padding:6px 7px}
+.flow td{border-bottom:1px solid var(--line);padding:6px 7px;vertical-align:top}
+.flow tr:nth-child(even) td{background:#f4f0e5}
+
+/* dark pages */
+.dark{background:var(--black);color:#f4f1e8}
+.dark .pn{color:#6d685c}
+.chap .in{position:absolute;inset:0;padding:70px 48px 60px;display:flex;flex-direction:column}
+.chap .lab{font:700 15px var(--disp);color:var(--y)}
+.chap h2{font:800 36px/1.12 var(--disp);margin:14px 0 0;letter-spacing:-.02em;text-wrap:balance}
+.chap .sub{margin-top:auto;font:500 12.5px var(--disp);color:#8a8475}
+.tl{margin-top:18px;display:grid;gap:6px}
+.tl i{display:block;height:12px;border-radius:3px}
+.glow{position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,190,60,.22),transparent 65%)}
+.part .in{position:absolute;inset:0;padding:90px 48px 60px;display:flex;flex-direction:column;justify-content:center}
+.part .lab{font:800 92px/1 var(--disp);color:var(--y);letter-spacing:-.04em}
+.part h2{font:700 30px/1.2 var(--disp);margin:22px 0 0;text-wrap:balance}
+
+/* front cover */
+.cover{background:#0b0b0c;color:#fff}
+.cover .glow2{position:absolute;right:-80px;bottom:40px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,176,46,.38) 0,rgba(255,150,30,.12) 38%,transparent 66%)}
+.logo{display:flex;align-items:center;gap:9px;font:800 17px var(--disp);letter-spacing:-.01em}
+.mark{width:30px;height:30px;border-radius:8px;background:#1d1d20;border:1px solid #2e2e33;display:grid;align-content:center;gap:4px;padding:0 7px}
+.mark i{display:block;height:4px;border-radius:2px;background:#fff}.mark i+i{background:#77777f;width:70%}
+.logo em{font-style:normal;color:var(--y)}
+.cover .top{position:absolute;top:34px;left:40px;right:40px;display:flex;justify-content:space-between;align-items:center}
+.cover .ed{font:500 11px var(--disp);color:#a39c8a;text-align:right;line-height:1.35}
+.cover h1{position:absolute;left:40px;top:112px;margin:0;font:800 58px/1.04 var(--disp);letter-spacing:-.035em;width:330px;z-index:2}
+.hl{display:inline-block;background:var(--y);color:#111;padding:0 10px 4px;border-radius:10px;margin:4px 0 4px -4px;transform:rotate(-2deg)}
+.cover .sub{position:absolute;left:40px;top:338px;width:230px;font:500 13.5px/1.5 var(--disp);color:#c9c3b3;z-index:2}
+.vf{position:absolute;left:276px;top:214px;width:196px;height:400px;z-index:1}
+.vf b{position:absolute;width:22px;height:22px;border:2.5px solid var(--y)}
+.vf b:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.vf b:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.vf b:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.vf b:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.rec{position:absolute;right:12px;top:10px;font:700 10.5px var(--disp);color:#fff;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:6px}
+.rec::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff453a}
+.person{position:absolute;left:296px;top:196px;height:442px;z-index:2;filter:drop-shadow(0 0 1.5px rgba(255,214,110,.9)) drop-shadow(0 0 22px rgba(255,170,40,.35))}
+.chip{position:absolute;z-index:3;font:700 12px var(--disp);padding:6px 10px;border-radius:9px;white-space:nowrap}
+.c1{left:236px;top:574px;background:#fff;color:#111;transform:rotate(-3deg)}
+.c1 span{background:var(--y);padding:0 4px;border-radius:4px}
+.author{position:absolute;left:40px;top:470px;width:220px;z-index:2}
+.author .nm{font:800 21px/1.15 var(--disp);letter-spacing:-.01em}
+.author .th{font:500 13px var(--disp);color:#c9c3b3;margin-top:3px}
+.author .fd{margin-top:12px;display:inline-flex;align-items:center;gap:7px;font:700 12px var(--disp);color:#111;background:var(--y);padding:6px 10px;border-radius:9px}
+.track{position:absolute;left:0;right:0;bottom:0;height:78px;background:#141416;border-top:1px solid #26262a;padding:10px 40px 0;z-index:3}
+.lane{position:relative;height:14px;margin-bottom:6px}
+.lane i{position:absolute;top:0;height:14px;border-radius:3px}
+.wave{display:flex;align-items:center;gap:2px;height:14px}
+.wave i{position:static;width:3px;border-radius:2px;background:#5b5b63}
+.ph{position:absolute;top:-8px;bottom:0;left:300px;width:2px;background:#fff;z-index:4}
+.ph::before{content:"";position:absolute;top:-1px;left:-6px;border:7px solid transparent;border-top:9px solid #fff}
+
+/* inside pages */
+.title-pg .in{position:absolute;inset:0;padding:120px 52px 70px;display:flex;flex-direction:column}
+.title-pg h1{font:800 46px/1.06 var(--disp);letter-spacing:-.03em;margin:0}
+.title-pg .s{font:400 16px/1.5 var(--read);color:#55503f;margin-top:18px}
+.title-pg .a{margin-top:auto;font:700 17px var(--disp)}.title-pg .a span{display:block;font:500 13px var(--disp);color:var(--mute);margin-top:4px}
+.colo .in{position:absolute;inset:0;padding:0 52px 70px;display:flex;flex-direction:column;justify-content:flex-end;font:13px/1.6 var(--read);color:#55503f}
+.colo p{margin:0 0 10px}
+.toc .flow a{display:flex;gap:8px;align-items:baseline;color:inherit;text-decoration:none;font:13.2px/1.35 var(--disp);padding:4px 0;cursor:pointer}
+.toc .flow a .d{flex:1;border-bottom:1px dotted #c8c1ae;transform:translateY(-3px)}
+.toc .flow a .n{font-weight:700;color:#8a7100}
+.toc .flow a.pt{font-weight:800;font-size:14px;margin-top:9px}
+.toc .flow a.ch{padding-left:12px}
+.toc .flow a:hover .t{text-decoration:underline}
+.toc h3{margin-top:0}
+
+/* back cover */
+.back .in{position:absolute;inset:0;padding:60px 46px 110px;display:flex;flex-direction:column}
+.back .q1{font:700 23px/1.32 var(--disp);letter-spacing:-.01em;text-wrap:balance}
+.back .q1 span{color:var(--y)}
+.back .bl{font:14px/1.62 var(--read);color:#cfc9b8;margin-top:18px}
+.ab{margin-top:auto;display:flex;gap:14px;align-items:flex-end;border-top:1px solid #2a2a2e;padding-top:16px}
+.ab img{height:150px;width:auto;flex:none;object-fit:contain;aspect-ratio:259/787;filter:drop-shadow(0 0 14px rgba(255,170,40,.3))}
+.ab .t{font:13px/1.55 var(--read);color:#cfc9b8}
+.ab .t b{display:block;font:800 16px var(--disp);color:#fff;margin-bottom:3px}
+.app{position:absolute;left:0;right:0;bottom:0;height:86px;background:#141416;border-top:1px solid #26262a;display:flex;align-items:center;gap:14px;padding:0 46px}
+.app .m2{font:600 12.5px/1.4 var(--disp);color:#c9c3b3}
+.app .m2 b{color:#fff;display:block;font-size:14px}
+.app .st{margin-left:auto;background:var(--y);color:#111;font:700 12px var(--disp);padding:8px 12px;border-radius:10px;white-space:nowrap}
+.hard{background:#0b0b0c}
+#measure{position:absolute;left:-9999px;top:0;visibility:hidden}
+</style>
+</head>
+<body>
+<div id="load">Đang dàn trang sách… <b id="lp"></b></div>
+<div id="stage"><div id="fit"><div id="book"></div></div></div>
+<div class="bar">
+  <button id="prev" aria-label="Trang trước">‹ <span class="lbl">Trước</span></button>
+  <button id="tocb"><span>Mục lục</span></button>
+  <input id="seek" type="range" min="0" max="1" value="0" aria-label="Tua đến trang">
+  <span id="pos">—</span>
+  <button id="next" class="pri" aria-label="Trang sau"><span class="lbl">Sau</span> ›</button>
+</div>
+<div id="measure"></div>
+
+<template id="tpl-cover">
+<div class="page cover hard" data-density="hard">
+  <div class="glow2"></div>
+  <div class="top"><div class="logo"><span class="mark"><i></i><i></i></span><span>Flash<em>Cut</em></span></div><div class="ed">Sách chia sẻ<br>không bán</div></div>
+  <h1>Người ta<br><span class="hl">nhớ gì</span><br>về bạn?</h1>
+  <div class="sub">Định vị, kể chuyện và marketing nội dung cho người muốn xây thương hiệu cá nhân</div>
+  <div class="vf"><b></b><b></b><b></b><b></b><span class="rec">REC 00:03</span></div>
+  <img class="person" src="img/person.png" alt="Anh Nguyễn Ngọc Dương">
+  <div class="chip c1">Người ta <span>nhớ</span> bạn qua câu chuyện</div>
+  <div class="author"><div class="nm">Nguyễn Ngọc Dương</div><div class="th">tổng hợp</div><div class="fd">Founder FlashCut</div></div>
+  <div class="track"><div class="ph"></div>
+    <div class="lane"><i style="left:0;width:120px;background:#ffd43b"></i><i style="left:126px;width:70px;background:#ffd43b"></i><i style="left:202px;width:150px;background:#ffd43b"></i><i style="left:358px;width:62px;background:#ffd43b"></i></div>
+    <div class="lane"><i style="left:30px;width:90px;background:#3d3d44"></i><i style="left:180px;width:110px;background:#56565e"></i><i style="left:310px;width:80px;background:#3d3d44"></i></div>
+    <div class="lane wave" id="wave"></div>
+  </div>
+</div>
+</template>
+
+<template id="tpl-back">
+<div class="page cover back hard" data-density="hard">
+  <div class="glow"></div>
+  <div class="in">
+    <div class="q1">Người giỏi chưa chắc được nhớ. <span>Người được nhớ</span> là người kể đúng câu chuyện, cho đúng người, đều đặn.</div>
+    <div class="bl">Cuốn sách tổng hợp kiến thức thực chiến về thương hiệu cá nhân thành một lộ trình ba chặng: định vị bản thân, xây thương hiệu bằng câu chuyện và đưa thương hiệu ra thị trường. Mỗi chương là một câu hỏi, kèm ví dụ và việc cần làm, để bạn đọc xong là bắt tay vào làm được ngay với chiếc điện thoại trong túi.</div>
+    <div class="ab"><img src="img/person.png" alt=""><div class="t"><b>Nguyễn Ngọc Dương</b>Founder FlashCut, người sáng lập Devly và trực tiếp lập trình FlashCut, ứng dụng dựng video bằng AI ngay trên điện thoại cho người không biết cắt dựng.</div></div>
+  </div>
+  <div class="app"><span class="mark"><i></i><i></i></span><div class="m2"><b>Quay xong, chạm một cái, có video.</b>Dựng video tiếng Việt ngay trên iPhone.</div><span class="st">Có trên App Store</span></div>
+</div>
+</template>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip=h=>h.replace(/<[^>]+>/g,'');
+const BOOK='Người ta nhớ gì về bạn?';
+const W=500,H=700,FLOWH=598;
+const M=$('#measure');
+const pages=[]; // {el, kind, head}
+let tocEntries=[];
+
+function el(html){const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstElementChild}
+function paper(head){
+  const p=el('<div class="page"><div class="pg"><div class="rh"><span></span><span></span></div><div class="flow"></div></div><div class="pn"></div></div>');
+  if(M.lastChild)M.lastChild.remove();M.appendChild(p);p._flow=p.querySelector('.flow');p._head=head;pages.push(p);return p;
+}
+let FC=0,CB=null;const fits=f=>{if(++FC>60000)throw new Error('loop '+JSON.stringify(CB).slice(0,200));return f.scrollHeight<=FLOWH};
+
+function render(b,startNo){
+  switch(b.t){
+    case 'p': return el(`<p class="${b.cont?'cont':''}">${b.h}</p>`);
+    case 'h3': return el(`<h3><span>${b.h}</span></h3>`);
+    case 'h4': return el(`<h4>${b.h}</h4>`);
+    case 'q': return el(`<div class="q">${b.h}</div>`);
+    case 'fig':{const w=Math.min(412,Math.round((b.fh||250)*b.ar));const h=Math.round(w/b.ar);
+      return el(`<figure><img src="${b.src}" width="${w}" height="${h}" style="width:${w}px;height:${h}px" alt="">${b.cap?`<figcaption>${b.cap}</figcaption>`:''}</figure>`);}
+    case 'table':{const [hd,...rs]=b.rows;return el(`<table><thead><tr>${hd.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rs.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`);}
+  }
+}
+// split html text into first n words + rest, keeping <b>/<i> balanced
+function splitHtml(h,n){
+  const tk=h.split(/(\s+)/);let words=0,k=0;
+  for(;k<tk.length;k++){if(tk[k].trim()){if(words===n)break;words++}}
+  let a=tk.slice(0,k).join('').trimEnd(),r=tk.slice(k).join('').trimStart();
+  for(const t of['b','i']){const o=(a.match(new RegExp('<'+t+'>','g'))||[]).length-(a.match(new RegExp('</'+t+'>','g'))||[]).length;
+    if(o>0){a+='</'+t+'>';r='<'+t+'>'+r}}
+  return [a,r];
+}
+const wc=h=>h.split(/\s+/).filter(Boolean).length;
+
+function build(data){
+  let cur=null,chapTitle='',listState=null;const pend=[];
+  const newPaper=()=>{
+    // keep headings with what follows
+    const carry=[];
+    if(cur){while(cur._flow.lastElementChild&&/^H[34]$/.test(cur._flow.lastElementChild.tagName)){carry.unshift(cur._flow.lastElementChild);cur._flow.lastElementChild.remove()}}
+    cur=paper(chapTitle);
+    while(pend.length){const f=pend.shift();cur._flow.appendChild(render(f))}
+    carry.forEach(c=>cur._flow.appendChild(c));listState=null;return cur;
+  };
+  const listFor=(b)=>{ // ensure current list element on this page
+    const tag=b.t==='ol'?'ol':'ul';
+    if(listState&&listState.lid===b.lid&&listState.page===cur&&cur._flow.lastElementChild===listState.el)return listState;
+    const n=(listState&&listState.lid===b.lid)?listState.n:0;
+    const L=el(`<${tag}></${tag}>`);if(tag==='ol')L.start=n+1;cur._flow.appendChild(L);
+    listState={lid:b.lid,el:L,page:cur,n};return listState;
+  };
+  for(const b0 of data){
+    let b=b0;CB=b0;
+    if((b.t==='part'||b.t==='chap')&&pend.length)newPaper();
+    if(b.t==='part'){
+      const p=el(`<div class="page dark part"><div class="glow"></div><div class="in"><div class="lab">${esc(b.label)}</div><h2>${esc(b.title)}</h2><div class="tl" style="margin-top:40px">${tlBars()}</div></div><div class="pn"></div></div>`);
+      pages.push(p);tocEntries.push({cls:'pt',t:b.label+'. '+b.title,i:pages.length-1});
+      chapTitle=b.label+': '+b.title;cur=null;listState=null;continue;
+    }
+    if(b.t==='chap'){
+      const isCh=/^(Chương|Lời)/.test(b.label);
+      if(isCh){
+        const p=el(`<div class="page dark chap"><div class="glow"></div><div class="in"><div class="lab">${esc(b.label)}</div><h2>${esc(b.title)}</h2><div class="sub">${esc(BOOK)}<div class="tl">${tlBars()}</div></div></div><div class="pn"></div></div>`);
+        pages.push(p);tocEntries.push({cls:'ch',t:b.full,i:pages.length-1});
+        chapTitle=b.full;cur=null;listState=null;
+      }else{
+        chapTitle=b.full;cur=null;newPaper();
+        cur._flow.appendChild(el(`<h3 style="font-size:22px;margin-bottom:14px"><span>${esc(b.full)}</span></h3>`));
+        tocEntries.push({cls:'ch',t:b.full,i:pages.length-1});
+      }
+      continue;
+    }
+    if(!cur)newPaper();
+    if(b.t==='ul'||b.t==='ol'){
+      let h=b.h,cont=false;
+      while(true){
+        const ls=listFor(b);const li=el(`<li class="${cont?'cont':''}">${h}</li>`);ls.el.appendChild(li);
+        if(fits(cur._flow)){if(!cont)ls.n++;break}
+        li.remove();
+        const n=bestSplit(h,x=>{li.innerHTML=x;ls.el.appendChild(li);const ok=fits(cur._flow);li.remove();return ok});
+        if(n>=8&&wc(h)-n>=4){const [a,r]=splitHtml(h,n);li.innerHTML=a;ls.el.appendChild(li);if(!cont)ls.n++;h=r;cont=true;const keep=listState;newPaper();listState={...keep,page:null,el:null};continue}
+        if(!ls.el.children.length)ls.el.remove();
+        const keep=listState;newPaper();listState={...keep,page:null,el:null};
+      }
+      continue;
+    }
+    listState=null;
+    if(b.t==='p'||b.t==='q'){
+      let h=b.h,cont=!!b.cont;
+      while(true){
+        const node=render({t:b.t,h,cont});cur._flow.appendChild(node);
+        if(fits(cur._flow))break;
+        node.remove();
+        const n=bestSplit(h,x=>{const t=render({t:b.t,h:x,cont});cur._flow.appendChild(t);const ok=fits(cur._flow);t.remove();return ok});
+        if(n>=12&&wc(h)-n>=6){const [a,r]=splitHtml(h,n);cur._flow.appendChild(render({t:b.t,h:a,cont}));h=r;cont=true;newPaper();continue}
+        if(cur._flow.children.length===0){cur._flow.appendChild(node);break}
+        newPaper();
+      }
+      continue;
+    }
+    if(b.t==='table'){
+      let rows=b.rows;
+      while(true){
+        let node=render({t:'table',rows});cur._flow.appendChild(node);
+        if(fits(cur._flow))break;
+        node.remove();
+        let k=rows.length-1;
+        while(k>1){node=render({t:'table',rows:rows.slice(0,k)});cur._flow.appendChild(node);if(fits(cur._flow))break;node.remove();k--}
+        if(k>1&&cur._flow.contains(node)){rows=[rows[0],...rows.slice(k)];newPaper();continue}
+        newPaper();
+      }
+      continue;
+    }
+    if(b.t==='fig'){
+      if(pend.length){pend.push(b);continue}
+      let placed=false;
+      for(const fh of[250,225,200,180,160]){const node=render({...b,fh});cur._flow.appendChild(node);if(fits(cur._flow)){placed=true;break}node.remove()}
+      if(!placed){if(cur._flow.children.length<3){newPaper();cur._flow.appendChild(render(b))}else pend.push(b)}
+      continue;
+    }
+    const node=render(b);cur._flow.appendChild(node);
+    if(!fits(cur._flow)){node.remove();newPaper();cur._flow.appendChild(node)}
+  }
+  if(pend.length)newPaper();
+}
+function _x(){}
+function bestSplit(h,ok){let lo=0,hi=wc(h);while(lo<hi){const m=Math.ceil((lo+hi)/2);if(ok(splitHtml(h,m)[0]))lo=m;else hi=m-1}return lo}
+function tlBars(){const c=['#ffd43b','#ffd43b','#3d3d44','#ffd43b','#56565e'];let s='';for(let r=0;r<3;r++){s+='<div style="display:flex;gap:4px">';for(let j=0;j<5;j++){const w=[18,9,26,12,15][(j+r*2)%5];s+=`<i style="flex:${w};background:${c[(j+r)%5]};opacity:${r?0.55:1}"></i>`}s+='</div>'}return s}
+
+function front(){
+  const t=$('#tpl-cover').content.firstElementChild.cloneNode(true);
+  const wv=t.querySelector('#wave');wv.removeAttribute('id');
+  let s='';for(let i=0;i<104;i++){const h=3+Math.abs(Math.sin(i*.7)*Math.cos(i*.23))*11;s+=`<i style="height:${h.toFixed(1)}px"></i>`}wv.innerHTML=s;
+  return t;
+}
+async function main(){
+  const res=await fetch('book.json');const data=await res.json();
+  await document.fonts.load('400 14px Literata');await document.fonts.load('800 20px "Be Vietnam Pro"');await document.fonts.load('600 14px Literata');await document.fonts.ready;
+  const head=[];
+  head.push(front());
+  head.push(el('<div class="page dark hard" data-density="hard"><div class="glow"></div></div>'));
+  head.push(el(`<div class="page title-pg"><div class="in"><h1>${esc(BOOK)}</h1><div class="s">Định vị, kể chuyện và marketing nội dung cho người muốn xây thương hiệu cá nhân</div><div class="a">Nguyễn Ngọc Dương tổng hợp<span>Founder FlashCut</span></div></div></div>`));
+  head.push(el('<div class="page colo"><div class="in"><p>Sách được tổng hợp từ kiến thức các khóa học thương hiệu cá nhân, bài giảng chữa bài cho học viên và giáo trình đào tạo content, kịch bản video.</p><p>Sách chia sẻ miễn phí, không dùng cho mục đích thương mại.</p><p>Ảnh minh họa trong sách được dùng theo giấy phép mở.</p></div></div>'));
+  pages.length=0;
+  build(data);
+  const content=pages.splice(0);
+  // TOC: two pages
+  const toc=[paper('Mục lục'),paper('Mục lục')];toc.forEach(t=>t.classList.add('toc'));pages.length=0;
+  // assemble
+  let all=[...head,...toc,...content];
+  if(all.length%2===0)all.push(el('<div class="page"></div>'));
+  all.push($('#tpl-back').content.firstElementChild.cloneNode(true));
+  if(all.length%2)all.splice(all.length-1,0,el('<div class="page"></div>'));
+  const idx=p=>all.indexOf(p);
+  // fill TOC
+  const items=tocEntries.map(e=>`<a class="${e.cls}" data-go="${idx(content[e.i])}"><span class="t">${esc(e.t)}</span><span class="d"></span><span class="n">${idx(content[e.i])-3}</span></a>`);
+  toc[0]._flow.innerHTML='<h3><span>Mục lục</span></h3>';let k=0;
+  for(const T of toc){M.innerHTML='';M.appendChild(T);for(;k<items.length;k++){const a=el(items[k]);T._flow.appendChild(a);if(!fits(T._flow)){a.remove();break}}}
+  // headers + numbers
+  all.forEach((p,i)=>{const n=p.querySelector('.pn');if(n&&i>3)n.textContent=i-3;const rh=p.querySelector('.rh');
+    if(rh){const left=i%2===1;rh.children[0].textContent=left?BOOK:'';rh.children[1].textContent=left?'':(p._head||'');}});
+  M.remove();
+  start(all);
+}
+function start(all){
+  const N=all.length,B=$('#book'),F=$('#fit');
+  let single=innerWidth<760,busy=false;
+  // desktop: spread k shows left=2k-1, right=2k ; mobile: page i
+  let cur=0; // desktop: spread index; mobile: page index
+  const maxK=Math.ceil((N-1)/2);
+  const slot=c=>{const d=document.createElement('div');d.className='slot '+c;return d};
+  const put=(box,i)=>{box.replaceChildren();if(i>=0&&i<N)box.appendChild(all[i])};
+  function layout(){
+    single=innerWidth<760;
+    const w=single?500:1000;
+    const s=Math.min((innerWidth-20)/w,(innerHeight-76-20)/700);
+    B.style.width=w+'px';B.style.height='700px';B.style.transform=`scale(${s})`;
+    F.style.width=w*s+'px';F.style.height=700*s+'px';
+  }
+  function render(anim){
+    B.replaceChildren();
+    if(single){B.className='single';const r=slot('sL');put(r,cur);if(anim)r.classList.add(anim);B.appendChild(r)}
+    else{
+      const L=slot('sL'),R=slot('sR');put(L,2*cur-1);put(R,2*cur);
+      B.className=(cur===0||2*cur>=N)?'covr':'spread';B.append(L,R);
+    }
+    upd();
+  }
+  function upd(){
+    let t;if(single)t=`${cur+1} / ${N}`;else{const l=2*cur-1,r=2*cur;t=(l<0)?`1 / ${N}`:(r>=N)?`${N} / ${N}`:`${l+1}–${r+1} / ${N}`}
+    $('#pos').textContent=t;$('#seek').value=single?cur:Math.max(0,2*cur-1);
+  }
+  function flip(dir){
+    if(busy)return;
+    if(single){const n=cur+dir;if(n<0||n>=N)return;cur=n;render(dir>0?'slide':'slideb');return}
+    const n=cur+dir;if(n<0||n>maxK)return;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){cur=n;render();return}
+    busy=true;
+    const [L,R]=B.querySelectorAll('.slot');
+    const sh=document.createElement('div');sh.className='sheet';
+    const fr=document.createElement('div');fr.className='face';const bk=document.createElement('div');bk.className='face bk';
+    if(dir>0){ // turn right page to the left
+      put(fr,2*cur);put(bk,2*cur+1);put(R,2*n);
+      sh.style.left='500px';sh.style.transformOrigin='0 50%';
+    }else{
+      put(fr,2*cur-1);put(bk,2*cur-2);put(L,2*n-1);
+      sh.style.left='0px';sh.style.transformOrigin='100% 50%';
+    }
+    sh.append(fr,bk);B.appendChild(sh);B.className='spread';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{sh.style.transform=`rotateY(${dir>0?-180:180}deg)`}));
+    let done=false;const end=()=>{if(done)return;done=true;cur=n;busy=false;render()};
+    sh.addEventListener('transitionend',end,{once:true});setTimeout(end,800);
+  }
+  function go(i){ // page index
+    i=Math.max(0,Math.min(N-1,i));
+    cur=single?i:Math.ceil(i/2);render();
+  }
+  window.__go=go;
+  const seek=$('#seek');seek.max=N-1;
+  $('#prev').onclick=()=>flip(-1);$('#next').onclick=()=>flip(1);
+  $('#tocb').onclick=()=>go(4);
+  seek.oninput=()=>go(+seek.value);
+  addEventListener('keydown',e=>{if(e.key==='ArrowRight')flip(1);if(e.key==='ArrowLeft')flip(-1)});
+  let sx=null;
+  B.addEventListener('pointerdown',e=>{sx=e.clientX});
+  B.addEventListener('pointerup',e=>{
+    if(sx===null)return;const dx=e.clientX-sx;sx=null;
+    if(e.target.closest('[data-go]'))return;
+    if(Math.abs(dx)>40){flip(dx<0?1:-1);return}
+    const r=B.getBoundingClientRect();flip(e.clientX>r.left+r.width/2?1:-1);
+  });
+  document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();go(+a.dataset.go)}});
+  let lastSingle=null;
+  const onResize=()=>{const was=single;layout();if(lastSingle!==null&&was!==single){const i=was?cur:Math.max(0,2*cur-1);cur=single?i:Math.ceil(i/2)}lastSingle=single;render()};
+  addEventListener('resize',onResize);onResize();
+  $('#load').remove();
+}
+main().catch(e=>{$('#load').textContent='Không tải được sách: '+e.message});
+}
+</script>
+</body>
+</html>
