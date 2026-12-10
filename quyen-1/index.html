@@ -151,19 +151,30 @@ body{margin:0;background:#141413 radial-gradient(1200px 700px at 50% 40%,#2a2618
 .hard{background:#0b0b0c}
 #measure{position:absolute;left:-9999px;top:0;visibility:hidden}
 
-.cover .ser0{position:absolute;left:40px;top:84px;font:600 12px var(--disp);color:#a39c8a;z-index:2}
-.cover .ser0 b{color:var(--y);font-weight:800}
-.cover h1{font-size:44px!important;width:300px!important}
-.cover .person{left:332px;top:250px;height:390px}
-.cover .vf{left:318px;top:262px;width:156px;height:352px}
-.cover .vf .rec{top:-30px;right:0}
-.af{position:absolute;left:382px;top:258px;width:46px;height:46px;border:2px solid var(--y);border-radius:6px;z-index:3;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
-.af::before,.af::after{content:"";position:absolute;background:var(--y)}
-.af::before{left:50%;top:-10px;width:2px;height:10px;margin-left:-1px}.af::after{top:50%;left:-10px;height:2px;width:10px;margin-top:-1px}
-.c2{left:258px;top:530px;background:#111;color:var(--y);border:1.5px solid var(--y);transform:rotate(2deg)}
-.fun{position:absolute;left:40px;top:414px;display:grid;justify-items:start;gap:5px;z-index:2}
-.fun i{display:block;height:10px;border-radius:3px;background:var(--y)}
-.fun i:nth-child(1){width:150px}.fun i:nth-child(2){width:100px;opacity:.75}.fun i:nth-child(3){width:52px;opacity:.5}
+.nc .nglow{position:absolute;right:-140px;top:150px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(255,176,46,.30) 0,rgba(255,150,30,.10) 40%,transparent 68%)}
+.nc .ntag{font:700 11px var(--disp);color:#111;background:var(--y);padding:5px 9px;border-radius:8px}
+.nc .nser{position:absolute;left:40px;top:92px;font:600 12px var(--disp);color:#a39c8a}.nc .nser b{color:var(--y);font-weight:800}
+.nc .nh1{position:absolute;left:40px;top:116px;margin:0;width:420px;font:800 46px/1.06 var(--disp);letter-spacing:-.03em;z-index:3}
+.nc .hl{margin:3px 0 3px -4px}
+.nc .nsub{position:absolute;left:40px;top:292px;width:205px;font:500 13.5px/1.5 var(--disp);color:#c9c3b3;z-index:3}
+.nvf{position:absolute;left:262px;top:318px;width:200px;height:250px}
+.nvf>b{position:absolute;width:20px;height:20px;border:2.5px solid var(--y)}
+.nvf>b:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.nvf>b:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.nvf>b:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.nvf>b:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.nsh{position:absolute;width:150px;height:196px;border-radius:10px;left:25px;top:27px}
+.nsh.s3{background:#2a2a2f;transform:rotate(9deg) translate(14px,6px)}
+.nsh.s2{background:#3b3b42;transform:rotate(4deg) translate(6px,2px)}
+.nsh.s1{background:#f6f3ea;color:#111;padding:16px 14px;box-shadow:0 14px 30px rgba(0,0,0,.5);transform:rotate(-3deg)}
+.nsh .k{font:800 10px var(--disp);color:#8a7100}.nsh .t{font:800 14px/1.2 var(--disp);margin:5px 0 10px}
+.nsh .ln{height:5px;border-radius:3px;background:#d9d3c3;margin:0 0 6px}.nsh .ic{margin-top:10px;height:56px;position:relative}
+.nrec{position:absolute;right:0;top:-26px;font:700 10.5px var(--disp);display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.06);padding:3px 8px;border-radius:6px}
+.nrec::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff453a}
+.nby{position:absolute;left:40px;top:410px;width:210px;z-index:3}
+.nby .a{font:800 20px/1.2 var(--disp)}.nby .a em,.ab2 em{font-style:normal;color:var(--y)}
+.nby .b{font:500 12.5px/1.5 var(--disp);color:#c9c3b3;margin-top:8px}
+.nchip{position:absolute;left:40px;top:556px;font:700 12px var(--disp);background:#fff;color:#111;padding:6px 10px;border-radius:9px;transform:rotate(-2deg);white-space:nowrap;z-index:3}
+.nchip span{background:var(--y);padding:0 4px;border-radius:4px}
+.ab2{align-items:center}.ab2 .mark{flex:none;width:58px;height:58px;border-radius:15px;gap:7px;padding:0 13px}.ab2 .mark i{height:7px;border-radius:4px}
 .back .ser{margin-top:16px;font:600 12.5px/1.6 var(--disp);color:#a39c8a}.back .ser b{color:#fff}
 </style>
 </head>
@@ -180,15 +191,18 @@ body{margin:0;background:#141413 radial-gradient(1200px 700px at 50% 40%,#2a2618
 <div id="measure"></div>
 
 <template id="tpl-cover">
-<div class="page cover hard" data-density="hard">
-  <div class="glow2"></div>
-  <div class="top"><div class="logo"><span class="mark"><i></i><i></i></span><span>Flash<em>Cut</em></span></div><div class="ed">Bộ sách 3 quyển<br>Quyển 1</div></div>
-  <div class="ser0">Người ta nhớ gì về bạn? · <b>Quyển 1</b></div><h1>Bạn là ai<br>trong mắt<br><span class="hl">người khác?</span></h1>
-  <div class="sub">Định vị: biết mình là ai trước khi nói với cả thế giới</div>
-  <div class="vf"><b></b><b></b><b></b><b></b><span class="rec">REC 00:03</span></div>
-  <img class="person" src="../img/person.png" alt="Anh Nguyễn Ngọc Dương">
-  <div class="chip c1">Định vị <span>trước</span>, đăng bài sau</div><div class="af"></div>
-  <div class="author"><div class="nm">Nguyễn Ngọc Dương</div><div class="th">tổng hợp</div><div class="fd">Founder FlashCut</div></div>
+<div class="page cover hard nc" data-density="hard">
+  <div class="nglow"></div>
+  <div class="top"><div class="logo"><span class="mark"><i></i><i></i></span><span>Flash<em>Cut</em></span></div><span class="ntag">Tài liệu chia sẻ miễn phí</span></div>
+  <div class="nser">Người ta nhớ gì về bạn? · <b>Quyển 1</b></div>
+  <h1 class="nh1">Bạn là ai<br>trong mắt<br><span class="hl">người khác?</span></h1>
+  <div class="nsub">Định vị: biết mình là ai trước khi nói với cả thế giới</div>
+  <div class="nvf"><b></b><b></b><b></b><b></b><span class="nrec">REC 00:03</span>
+   <div class="nsh s3"></div><div class="nsh s2"></div>
+   <div class="nsh s1"><div class="k">TÀI LIỆU TỔNG HỢP</div><div class="t">Quyển 1</div><div class="ln" style="width:100%"></div><div class="ln" style="width:86%"></div><div class="ln" style="width:92%"></div><div class="ic"><div style="position:absolute;left:34px;top:0;width:56px;height:56px;border:3px solid #111;border-radius:50%"></div><div style="position:absolute;left:52px;top:18px;width:20px;height:20px;background:#ffd43b;border-radius:50%;border:3px solid #111"></div></div></div>
+  </div>
+  <div class="nby"><div class="a">Flash<em>Cut</em> tổng hợp<br>&amp; chia sẻ</div><div class="b">Biên soạn lại từ các khóa học thương hiệu cá nhân và giáo trình content, kịch bản video.</div></div>
+  <div class="nchip">Định vị <span>trước</span>, đăng bài sau</div>
   <div class="track"><div class="ph"></div>
     <div class="lane"><i style="left:0;width:120px;background:#ffd43b"></i><i style="left:126px;width:70px;background:#ffd43b"></i><i style="left:202px;width:150px;background:#ffd43b"></i><i style="left:358px;width:62px;background:#ffd43b"></i></div>
     <div class="lane"><i style="left:30px;width:90px;background:#3d3d44"></i><i style="left:180px;width:110px;background:#56565e"></i><i style="left:310px;width:80px;background:#3d3d44"></i></div>
@@ -203,7 +217,7 @@ body{margin:0;background:#141413 radial-gradient(1200px 700px at 50% 40%,#2a2618
   <div class="in">
     <div class="q1">Trước khi muốn được nhớ, <span>hãy biết mình là ai</span> trong mắt người xem.</div>
     <div class="bl">Quyển 1 giúp bạn trả lời bốn câu hỏi nền móng của thương hiệu cá nhân: bạn là ai, bạn phục vụ ai, bạn nói về điều gì và nói theo cách nào. Trả lời rõ được bốn câu này, mỗi nội dung bạn làm ra sẽ cộng dồn vào cùng một hình ảnh trong đầu người xem.</div><div class="ser">Bộ sách <b>Người ta nhớ gì về bạn?</b><br>Quyển 1: Bạn là ai trong mắt người khác?<br>Quyển 2: Kể chuyện thế nào để được nhớ?<br>Quyển 3: Làm sao để khách tìm đến bạn?</div>
-    <div class="ab"><img src="../img/person.png" alt=""><div class="t"><b>Nguyễn Ngọc Dương</b>Founder FlashCut, người sáng lập Devly và trực tiếp lập trình FlashCut, ứng dụng dựng video bằng AI ngay trên điện thoại cho người không biết cắt dựng.</div></div>
+    <div class="ab ab2"><span class="mark"><i></i><i></i></span><div class="t"><b>Flash<em>Cut</em> tổng hợp &amp; chia sẻ</b>Bộ tài liệu được biên soạn lại từ các khóa học thương hiệu cá nhân và giáo trình content, kịch bản video, chia sẻ miễn phí cho người muốn xây thương hiệu cá nhân.</div></div>
   </div>
   <div class="app"><span class="mark"><i></i><i></i></span><div class="m2"><b>Quay xong, chạm một cái, có video.</b>Dựng video tiếng Việt ngay trên iPhone.</div><span class="st">Có trên App Store</span></div>
 </div>
@@ -356,7 +370,7 @@ async function main(){
   const head=[];
   head.push(front());
   head.push(el('<div class="page dark hard" data-density="hard"><div class="glow"></div></div>'));
-  head.push(el(`<div class="page title-pg"><div class="in"><h1>${esc(BOOK)}</h1><div class="s">Quyển 1 trong bộ sách “Người ta nhớ gì về bạn?”<br>Định vị: biết mình là ai trước khi nói với cả thế giới</div><div class="a">Nguyễn Ngọc Dương tổng hợp<span>Founder FlashCut</span></div></div></div>`));
+  head.push(el(`<div class="page title-pg"><div class="in"><h1>${esc(BOOK)}</h1><div class="s">Quyển 1 trong bộ sách “Người ta nhớ gì về bạn?”<br>Định vị: biết mình là ai trước khi nói với cả thế giới</div><div class="a">FlashCut tổng hợp &amp; chia sẻ<span>Tài liệu chia sẻ miễn phí</span></div></div></div>`));
   head.push(el('<div class="page colo"><div class="in"><p>Sách được tổng hợp từ kiến thức các khóa học thương hiệu cá nhân, bài giảng chữa bài cho học viên và giáo trình đào tạo content, kịch bản video.</p><p>Sách chia sẻ miễn phí, không dùng cho mục đích thương mại.</p><p>Ảnh minh họa trong sách được dùng theo giấy phép mở.</p></div></div>'));
   pages.length=0;
   build(data);
