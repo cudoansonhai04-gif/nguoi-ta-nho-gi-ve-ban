@@ -175,6 +175,11 @@ body{margin:0;background:#141413 radial-gradient(1200px 700px at 50% 40%,#2a2618
 .nchip{position:absolute;left:40px;top:556px;font:700 12px var(--disp);background:#fff;color:#111;padding:6px 10px;border-radius:9px;transform:rotate(-2deg);white-space:nowrap;z-index:3}
 .nchip span{background:var(--y);padding:0 4px;border-radius:4px}
 .ab2{align-items:center}.ab2 .mark{flex:none;width:58px;height:58px;border-radius:15px;gap:7px;padding:0 13px}.ab2 .mark i{height:7px;border-radius:4px}
+.app{padding:0 28px 0 40px!important;gap:12px!important}
+.app .m2{flex:1;min-width:0;font-size:11.5px!important}.app .m2 b{font-size:13px!important;white-space:nowrap}
+.app .dl{margin-left:auto;flex:none;display:grid;gap:6px}
+.app .dl a{display:flex;align-items:center;gap:6px;background:var(--y);color:#111;font:700 11.5px var(--disp);padding:6px 11px;border-radius:9px;white-space:nowrap;text-decoration:none}
+.app .dl a+a{background:#fff}.app .dl a::after{content:"↗";font-weight:800}
 .back .ser{margin-top:16px;font:600 12.5px/1.6 var(--disp);color:#a39c8a}.back .ser b{color:#fff}
 </style>
 </head>
@@ -219,7 +224,7 @@ body{margin:0;background:#141413 radial-gradient(1200px 700px at 50% 40%,#2a2618
     <div class="bl">Quyển 3 nhìn thương hiệu cá nhân bằng con mắt người làm marketing: hiểu khách hàng đủ sâu để viết trúng, sắp nội dung thành phễu, viết một bài content và một kịch bản video, rồi lập kế hoạch xây kênh và đo lường. Cuối sách là bộ công cụ: 50 mẫu câu hook và các checklist trước khi đăng.</div><div class="ser">Bộ sách <b>Người ta nhớ gì về bạn?</b><br>Quyển 1: Bạn là ai trong mắt người khác?<br>Quyển 2: Kể chuyện thế nào để được nhớ?<br>Quyển 3: Làm sao để khách tìm đến bạn?</div>
     <div class="ab ab2"><span class="mark"><i></i><i></i></span><div class="t"><b>Flash<em>Cut</em> tổng hợp &amp; chia sẻ</b>Bộ tài liệu được biên soạn lại từ các khóa học thương hiệu cá nhân và giáo trình content, kịch bản video, chia sẻ miễn phí cho người muốn xây thương hiệu cá nhân.</div></div>
   </div>
-  <div class="app"><span class="mark"><i></i><i></i></span><div class="m2"><b>Quay xong, chạm một cái, có video.</b>Dựng video tiếng Việt ngay trên iPhone.</div><span class="st">Có trên App Store</span></div>
+  <div class="app"><span class="mark"><i></i><i></i></span><div class="m2"><b>Quay xong, chạm một cái, có video.</b>Dựng video tiếng Việt ngay trên điện thoại.</div><div class="dl"><a href="https://apps.apple.com/vn/app/flashcut/id6815327744" target="_blank" rel="noopener">Link tải App Store</a><a href="https://play.google.com/store/apps/details?id=vn.devly.flashcut" target="_blank" rel="noopener">Link tải Android</a></div></div>
 </div>
 </template>
 
@@ -456,7 +461,7 @@ function start(all){
   B.addEventListener('pointerdown',e=>{sx=e.clientX});
   B.addEventListener('pointerup',e=>{
     if(sx===null)return;const dx=e.clientX-sx;sx=null;
-    if(e.target.closest('[data-go]'))return;
+    if(e.target.closest('[data-go],a[href]'))return;
     if(Math.abs(dx)>40){flip(dx<0?1:-1);return}
     const r=B.getBoundingClientRect();flip(e.clientX>r.left+r.width/2?1:-1);
   });
